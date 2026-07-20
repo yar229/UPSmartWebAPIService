@@ -31,7 +31,7 @@ public class UpsInfoDataService
         await connection.OpenAsync();
 
         await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT Time, BatteryCapacity, BatteryRemainingTime FROM data ORDER BY Time DESC LIMIT 1";
+        command.CommandText = "SELECT Time, BatteryCapacity, BatteryRemainingTime, Load, BatteryVolt FROM data ORDER BY Time DESC LIMIT 1";
 
         await using var reader = await command.ExecuteReaderAsync();
         if (!await reader.ReadAsync())
@@ -44,7 +44,9 @@ public class UpsInfoDataService
         {
             Time = reader.GetDateTime(0),
             BatteryCapacity = reader.GetDouble(1),
-            BatteryRemainingTime = reader.GetDouble(2)
+            BatteryRemainingTime = reader.GetDouble(2),
+            Load = reader.GetDouble(3),
+            BatteryVolt = reader.GetDouble(4)
         };
     }
 }

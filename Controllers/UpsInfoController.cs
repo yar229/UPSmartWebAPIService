@@ -21,7 +21,7 @@ public class UpsInfoController : ControllerBase
         if (record is null)
             return NotFound("No data available.");
         var timeago = (DateTime.Now - record.Time).ToString(@"hh\:mm\:ss"); ;
-        return Ok(new { record.Time, record.BatteryCapacity, record.BatteryRemainingTime, PassedTime = timeago });
+        return Ok(new { record.Time, record.BatteryCapacity, record.BatteryRemainingTime, PassedTime = timeago, record.Load, record.BatteryVolt });
     }
 
     [HttpGet("health")]
