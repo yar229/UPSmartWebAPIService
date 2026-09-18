@@ -25,4 +25,6 @@ if (app.Environment.IsDevelopment())
 
 app.MapControllers();
 
+await app.Services.GetRequiredService<UpsInfoCache>().RefreshAsync();
+
 app.Run();

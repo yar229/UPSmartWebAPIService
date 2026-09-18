@@ -60,7 +60,7 @@ public class UpsInfoCache
         return _latest;
     }
 
-    private async Task RefreshAsync()
+    public async Task RefreshAsync()
     {
         try
         {
